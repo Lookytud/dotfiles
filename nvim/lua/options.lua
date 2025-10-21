@@ -58,12 +58,12 @@ vim.o.backspace = "indent,eol,start" -- allow backspace on
 -- vim.opt.foldlevel = 99
 -- vim.opt.foldenable = true
 vim.opt.fillchars = {
-	foldopen = "",
-	foldclose = "",
-	fold = " ",
-	foldsep = " ",
-	diff = "╱",
-	eob = " ",
+    foldopen = "",
+    foldclose = "",
+    fold = " ",
+    foldsep = " ",
+    diff = "╱",
+    eob = " ",
 }
 -- if vim.fn.has("nvim-0.10") == 1 then
 -- 	vim.opt.smoothscroll = true

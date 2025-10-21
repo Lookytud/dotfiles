@@ -76,11 +76,11 @@ vim.keymap.set({ "n", "v" }, "c", '"_c', opts)
 
 -- enter line without insert mode
 vim.keymap.set("n", "H", function()
-	local line = vim.api.nvim_get_current_line()
-	local indent = line:match("^%s*") or ""
-	local row = vim.api.nvim_win_get_cursor(0)[1]
-	vim.api.nvim_buf_set_lines(0, row, row, true, { indent })
-	vim.api.nvim_win_set_cursor(0, { row + 1, #indent })
+    local line = vim.api.nvim_get_current_line()
+    local indent = line:match("^%s*") or ""
+    local row = vim.api.nvim_win_get_cursor(0)[1]
+    vim.api.nvim_buf_set_lines(0, row, row, true, { indent })
+    vim.api.nvim_win_set_cursor(0, { row + 1, #indent })
 end, { desc = "Add indented line below", noremap = true, silent = true })
 
 -- Stop delete from yanking
@@ -104,34 +104,34 @@ vim.keymap.set("n", "x", '"_x', opts)
 
 -- git
 vim.keymap.set("n", "<leader>gr", function()
-	local notify = require("notify") -- will be overridden by Noice if it's active
+    local notify = require("notify") -- will be overridden by Noice if it's active
 
-	notify("Rebasing from upstream/uat...", "info", { title = "Git Rebase" })
+    notify("Rebasing from upstream/uat...", "info", { title = "Git Rebase" })
 
-	vim.system({ "git", "fetch", "upstream", "uat" }, { text = true }, function(fetch_result)
-		if fetch_result.code ~= 0 then
-			notify("Fetch failed:\n" .. fetch_result.stderr, "error", { title = "Git Fetch" })
-			return
-		end
+    vim.system({ "git", "fetch", "upstream", "uat" }, { text = true }, function(fetch_result)
+        if fetch_result.code ~= 0 then
+            notify("Fetch failed:\n" .. fetch_result.stderr, "error", { title = "Git Fetch" })
+            return
+        end
 
-		vim.system({ "git", "rebase", "upstream/uat" }, { text = true }, function(rebase_result)
-			if rebase_result.code == 0 then
-				notify("Rebase complete ✅", "info", { title = "Git Rebase" })
-			else
-				notify("Rebase failed:\n" .. rebase_result.stderr, "error", { title = "Git Rebase" })
-			end
-		end)
-	end)
+        vim.system({ "git", "rebase", "upstream/uat" }, { text = true }, function(rebase_result)
+            if rebase_result.code == 0 then
+                notify("Rebase complete ✅", "info", { title = "Git Rebase" })
+            else
+                notify("Rebase failed:\n" .. rebase_result.stderr, "error", { title = "Git Rebase" })
+            end
+        end)
+    end)
 end, { desc = "Git fetch + rebase upstream/uat" })
 
 -- copy file path to clipboard
 vim.keymap.set("n", "<leader>yp", function()
-	local filePath = vim.fn.expand("%:~")             -- Gets the file path relative to the home directory
-	vim.fn.setreg("+", filePath)                      -- Copy the file path to the clipboard register
-	print("File path copied to clipboard: " .. filePath) -- Optional: print message to confirm
+    local filePath = vim.fn.expand("%:~")                -- Gets the file path relative to the home directory
+    vim.fn.setreg("+", filePath)                         -- Copy the file path to the clipboard register
+    print("File path copied to clipboard: " .. filePath) -- Optional: print message to confirm
 end, { desc = "[P]Copy file path to clipboard" })
 
 vim.keymap.set("n", "gx", function()
-	local url = vim.fn.expand("<cfile>")
-	os.execute('wslview "' .. url .. '"')
+    local url = vim.fn.expand("<cfile>")
+    os.execute('wslview "' .. url .. '"')
 end, { desc = "Open URL in Windows browser" })

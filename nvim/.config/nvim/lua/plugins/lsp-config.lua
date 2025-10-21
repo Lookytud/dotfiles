@@ -2,26 +2,42 @@ return {
     {
         "mason-org/mason.nvim",
         config = function()
-            require("mason").setup(
-                {
-                    ui = {
-                        icons = {
-                            package_installed = "✓",
-                            package_pending = "➜",
-                            package_uninstalled = "✗",
-                        },
+            require("mason").setup({
+                ui = {
+                    icons = {
+                        package_installed = "✓",
+                        package_pending = "➜",
+                        package_uninstalled = "✗",
                     },
-                }
-            )
-        end
+                },
+            })
+        end,
     },
     {
         "mason-org/mason-lspconfig.nvim",
-        lazy = false,
+        dependencies = {
+            { "mason-org/mason.nvim", opts = {} },
+            "neovim/nvim-lspconfig",
+        },
         opts = {
-            auto_install = true,
+            ensure_installed = {
+                "angularls",
+                "bashls",
+                "cssls",
+                "dockerls",
+                "emmet_ls",
+                "eslint",
+                "html",
+                "jsonls",
+                "lua_ls",
+                "marksman",
+                "terraformls",
+                "ts_ls",
+                "yamlls",
+            },
         },
     },
+
     {
         "neovim/nvim-lspconfig",
         dependencies = {
@@ -37,9 +53,9 @@ return {
             -- Change the Diagnostic symbols in the sign column (gutter)
             local signs = {
                 [vim.diagnostic.severity.ERROR] = " ",
-                [vim.diagnostic.severity.WARN]  = " ",
-                [vim.diagnostic.severity.HINT]  = "󰠠 ",
-                [vim.diagnostic.severity.INFO]  = " ",
+                [vim.diagnostic.severity.WARN] = " ",
+                [vim.diagnostic.severity.HINT] = "󰠠 ",
+                [vim.diagnostic.severity.INFO] = " ",
             }
 
             -- Apply the icons using the new API
@@ -51,10 +67,7 @@ return {
                 underline = true,
                 update_in_insert = false,
             })
-            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-                vim.lsp.handlers.hover,
-                { border = "rounded" }
-            )
+            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
 
             require("plugins.lsp.eslint-ls")
             -- require("lspconfig").ts_ls.setup({
@@ -64,6 +77,40 @@ return {
             -- 		client.server_capabilities.documentRangeFormattingProvider = false
             -- 	end
             -- })
+            require("lspconfig").stylelint_lsp.setup({
+                capabilities = capabilities,
+                on_attach = function(client, bufnr)
+                    -- Optional: Enable formatting if stylelint supports it (somewhat experimental)
+                    client.server_capabilities.documentFormattingProvider = false
+
+                    -- Optional: Run stylelint --fix on save
+                    vim.api.nvim_create_autocmd("BufWritePre", {
+                        buffer = bufnr,
+                        callback = function()
+                            -- Run stylelint --fix on the current file
+                            vim.cmd("silent! !npx stylelint --fix %")
+                            -- Optionally trigger LSP formatting if desired
+                            -- vim.lsp.buf.format({ async = false })
+                        end,
+                    })
+                end,
+
+                filetypes = { "scss", "css", "sass", "less" },
+
+                settings = {
+                    stylelintplus = {
+                        autoFixOnSave = false, -- Disable LSP-side auto-fix if using external command
+                    },
+                },
+
+                root_dir = require("lspconfig").util.root_pattern(
+                    ".stylelintrc",
+                    ".stylelintrc.json",
+                    ".stylelintrc.js",
+                    "stylelint.config.js",
+                    "package.json"
+                ),
+            })
 
             require("lspconfig").lua_ls.setup({
                 capabilities = capabilities,
@@ -133,8 +180,8 @@ return {
                     opts.desc = "Go to next diagnostic"
                     keymap.set("n", "]d", vim.diagnostic.goto_next, opts) -- jump to next diagnostic in buffer
 
-                    opts.desc = "Show documentation for what is under cursor"
-                    keymap.set("n", "gh", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
+                    -- opts.desc = "Show documentation for what is under cursor"
+                    -- keymap.set("n", "gh", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
 
                     vim.keymap.set("n", "<leader>rs", function()
                         local bufnr = vim.api.nvim_get_current_buf()
@@ -164,6 +211,6 @@ return {
                     vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { underline = true, sp = "#10b981" })
                 end,
             })
-        end
+        end,
     },
 }

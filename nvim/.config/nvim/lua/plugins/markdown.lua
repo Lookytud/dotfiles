@@ -1,7 +1,7 @@
 return {
     {
         "MeanderingProgrammer/render-markdown.nvim",
-        ft = { "markdown" },
+        ft = { "markdown", "copilot-chat" },
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
             "MunifTanjim/nui.nvim",

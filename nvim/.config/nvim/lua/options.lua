@@ -31,11 +31,12 @@ vim.o.mouse = "a"               -- Enable mouse mode
 vim.o.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim.
 
 -- Completion and UI
-vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
-vim.o.pumheight = 10                   -- pop up menu height
-vim.opt.shortmess:append("c")          -- don't give |ins-completion-menu| messages
-vim.opt.iskeyword:append("-")          -- hyphenated words recognized by searches
-vim.o.showmode = false                 -- we don't need to see things like -- INSERT -- anymore
+vim.opt.completeopt = { "menu", "menuone", "noinsert", "popup" }
+-- Set completeopt to have a better completion experience
+vim.o.pumheight = 10          -- pop up menu height
+vim.opt.shortmess:append("c") -- don't give |ins-completion-menu| messages
+vim.opt.iskeyword:append("-") -- hyphenated words recognized by searches
+vim.o.showmode = false        -- we don't need to see things like -- INSERT -- anymore
 
 -- Files and Undo
 vim.o.undofile = true        -- Save undo history
@@ -57,12 +58,12 @@ vim.o.backspace = "indent,eol,start" -- allow backspace on
 -- vim.opt.foldlevel = 99
 -- vim.opt.foldenable = true
 vim.opt.fillchars = {
-	foldopen = "",
-	foldclose = "",
-	fold = " ",
-	foldsep = " ",
-	diff = "╱",
-	eob = " ",
+    foldopen = "",
+    foldclose = "",
+    fold = " ",
+    foldsep = " ",
+    diff = "╱",
+    eob = " ",
 }
 -- if vim.fn.has("nvim-0.10") == 1 then
 -- 	vim.opt.smoothscroll = true
